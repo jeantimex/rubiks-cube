@@ -2,7 +2,7 @@
 
 A 3D interactive Rubik's Cube with an optimal solver using **Kociemba's Two-Phase Algorithm**.
 
-Author: **Yong Su** ([jeantimex](https://github.com/jeantimex))
+Author: **Yong Su** ([jeantimex](https://github.com/jeantimex)) & **Claude** ([Anthropic](https://anthropic.com))
 
 ## The Solving Algorithm
 
