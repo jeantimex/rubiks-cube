@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { RubiksCube } from './RubiksCube';
+import { RubiksCube, MoveKey } from './RubiksCube';
 
 // Scene setup
 const scene = new THREE.Scene();
@@ -45,6 +45,35 @@ scene.add(directionalLight2);
 const rubiksCube = new RubiksCube();
 scene.add(rubiksCube.group);
 
+// UI elements
+const solveBtn = document.getElementById('solve') as HTMLButtonElement;
+const statusDiv = document.getElementById('status') as HTMLDivElement;
+
+// Show status message
+function showStatus(message: string, duration = 3000): void {
+  statusDiv.textContent = message;
+  statusDiv.style.display = 'block';
+  if (duration > 0) {
+    setTimeout(() => {
+      statusDiv.style.display = 'none';
+    }, duration);
+  }
+}
+
+// Check solver readiness
+function checkSolverReady(): void {
+  if (rubiksCube.isSolverReady()) {
+    solveBtn.disabled = false;
+    showStatus('Solver ready!', 2000);
+  } else {
+    setTimeout(checkSolverReady, 100);
+  }
+}
+
+// Start checking for solver readiness
+showStatus('Initializing solver...', 0);
+checkSolverReady();
+
 // Handle window resize
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
@@ -55,7 +84,7 @@ window.addEventListener('resize', () => {
 // Button controls
 document.querySelectorAll<HTMLButtonElement>('.move-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const move = btn.dataset.move as "R" | "R'" | "L" | "L'" | "U" | "U'" | "D" | "D'" | "F" | "F'" | "B" | "B'";
+    const move = btn.dataset.move as MoveKey;
     rubiksCube.move(move);
   });
 });
@@ -64,10 +93,31 @@ document.getElementById('shuffle')!.addEventListener('click', () => {
   rubiksCube.shuffle();
 });
 
+// Solve button
+solveBtn.addEventListener('click', async () => {
+  if (rubiksCube.isBusy()) {
+    showStatus('Please wait for current moves to complete...');
+    return;
+  }
+
+  solveBtn.disabled = true;
+  showStatus('Solving...', 0);
+
+  try {
+    const result = await rubiksCube.solve();
+    showStatus(result, 4000);
+  } catch (error) {
+    showStatus('Error solving cube', 3000);
+    console.error(error);
+  }
+
+  solveBtn.disabled = false;
+});
+
 // Keyboard controls
 window.addEventListener('keydown', (e) => {
   const key = e.key.toUpperCase();
-  const moves: Record<string, "R" | "R'" | "L" | "L'" | "U" | "U'" | "D" | "D'" | "F" | "F'" | "B" | "B'"> = {
+  const moves: Record<string, MoveKey> = {
     R: e.shiftKey ? "R'" : 'R',
     L: e.shiftKey ? "L'" : 'L',
     U: e.shiftKey ? "U'" : 'U',
@@ -78,6 +128,11 @@ window.addEventListener('keydown', (e) => {
 
   if (moves[key]) {
     rubiksCube.move(moves[key]);
+  }
+
+  // S key to solve
+  if (key === 'S' && !e.shiftKey && rubiksCube.isSolverReady() && !rubiksCube.isBusy()) {
+    solveBtn.click();
   }
 });
 

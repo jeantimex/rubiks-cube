@@ -56,6 +56,29 @@
         background: #e74c3c;
         color: white;
       }
+      .solve-btn {
+        background: #27ae60;
+        color: white;
+      }
+      .solve-btn:disabled {
+        background: #7f8c8d;
+        cursor: not-allowed;
+        transform: none;
+      }
+      #status {
+        position: fixed;
+        top: 100px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: rgba(39, 174, 96, 0.9);
+        padding: 10px 20px;
+        border-radius: 8px;
+        display: none;
+        font-size: 14px;
+      }
       #instructions {
         position: fixed;
         top: 20px;
@@ -82,8 +105,9 @@
     <div id="app"></div>
     <div id="instructions">
       <h1>Rubik's Cube</h1>
-      <p>Click and drag to rotate view. Use buttons or keyboard (R, L, U, D, F, B) to make moves. Hold Shift for reverse.</p>
+      <p>Drag to rotate view. Keys: R, L, U, D, F, B (+ Shift for reverse). Press S to solve.</p>
     </div>
+    <div id="status"></div>
     <div id="controls">
       <button class="move-btn" data-move="R">R</button>
       <button class="move-btn" data-move="R'">R'</button>
@@ -98,6 +122,7 @@
       <button class="move-btn" data-move="B">B</button>
       <button class="move-btn" data-move="B'">B'</button>
       <button class="action-btn" id="shuffle">Shuffle</button>
+      <button class="solve-btn" id="solve" disabled>Solve</button>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
