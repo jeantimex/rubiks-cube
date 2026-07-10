@@ -153,7 +153,7 @@ In practice, solutions are typically within 1-2 moves of optimal. Finding the tr
 - Kociemba, H. (1992). "Close to God's Algorithm"
 - Rokicki, T. et al. (2014). "God's Number is 20" — Proved using 35 CPU-years of computation
 - [Cube Explorer](http://kociemba.org/cube.htm) — Kociemba's original implementation
-- [cubejs](https://github.com/nicbarker/cubejs) — JavaScript implementation used in this project
+- [cubejs](https://github.com/ldez/cubejs) — JavaScript implementation used in this project
 
 ---
 
