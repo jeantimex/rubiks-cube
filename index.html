@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rubik's Cube</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        overflow: hidden;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      }
+      #app {
+        width: 100vw;
+        height: 100vh;
+      }
+      #controls {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 14px;
+        font-weight: bold;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: transform 0.1s, background 0.2s;
+      }
+      button:hover {
+        transform: scale(1.05);
+      }
+      button:active {
+        transform: scale(0.95);
+      }
+      .move-btn {
+        background: #4a90d9;
+        color: white;
+      }
+      .action-btn {
+        background: #e74c3c;
+        color: white;
+      }
+      #instructions {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 15px 25px;
+        border-radius: 10px;
+      }
+      #instructions h1 {
+        font-size: 24px;
+        margin-bottom: 8px;
+      }
+      #instructions p {
+        font-size: 14px;
+        opacity: 0.8;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="instructions">
+      <h1>Rubik's Cube</h1>
+      <p>Click and drag to rotate view. Use buttons or keyboard (R, L, U, D, F, B) to make moves. Hold Shift for reverse.</p>
+    </div>
+    <div id="controls">
+      <button class="move-btn" data-move="R">R</button>
+      <button class="move-btn" data-move="R'">R'</button>
+      <button class="move-btn" data-move="L">L</button>
+      <button class="move-btn" data-move="L'">L'</button>
+      <button class="move-btn" data-move="U">U</button>
+      <button class="move-btn" data-move="U'">U'</button>
+      <button class="move-btn" data-move="D">D</button>
+      <button class="move-btn" data-move="D'">D'</button>
+      <button class="move-btn" data-move="F">F</button>
+      <button class="move-btn" data-move="F'">F'</button>
+      <button class="move-btn" data-move="B">B</button>
+      <button class="move-btn" data-move="B'">B'</button>
+      <button class="action-btn" id="shuffle">Shuffle</button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
