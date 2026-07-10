@@ -4,8 +4,6 @@ A 3D interactive Rubik's Cube with an optimal solver using **Kociemba's Two-Phas
 
 Author: **Yong Su** ([jeantimex](https://github.com/jeantimex))
 
-License: [MIT](LICENSE)
-
 ## The Solving Algorithm
 
 This implementation uses Herbert Kociemba's two-phase algorithm, one of the fastest known methods for finding near-optimal solutions to the Rubik's Cube. It typically solves any scrambled cube in **18-20 moves** (compared to the theoretical minimum of 20 moves, known as "God's Number").
@@ -182,3 +180,9 @@ Each position contains a letter (U, R, F, D, L, B) indicating which face's color
 ```
 UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB
 ```
+
+---
+
+## License
+
+[MIT](LICENSE)
